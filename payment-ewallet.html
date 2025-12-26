@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - The Daily Grind</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ewallet.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="images/logo.png" alt="Logo Coffee Shop">
+            <h1>The Daily Grind</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="order.html">Order</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <main>
+        <section class="payment-section">
+            <h2>Pembayaran E-Wallet</h2>
+            <p id="totalDisplay"></p>
+
+            <label for="ewalletSelect">Pilih E-Wallet:</label>
+            <select id="ewalletSelect">
+                <option value="">-- Pilih E-Wallet --</option>
+                <option value="dana">Dana</option>
+                <option value="gopay">GoPay</option>
+            </select>
+
+            <div class="qr-container">
+                <img id="qrDana" src="images/dana.jpg" alt="QR Dana">
+                <img id="qrGopay" src="images/gopay.jpg" alt="QR GoPay">
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 The Daily Grind. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Ambil total dari localStorage
+        const total = localStorage.getItem("totalBayar") || 0;
+        document.getElementById("totalDisplay").textContent = "Total Pembayaran: Rp" + parseInt(total).toLocaleString("id-ID");
+
+        const ewalletSelect = document.getElementById("ewalletSelect");
+        const qrDana = document.getElementById("qrDana");
+        const qrGopay = document.getElementById("qrGopay");
+
+        ewalletSelect.addEventListener("change", () => {
+            qrDana.style.display = "none";
+            qrGopay.style.display = "none";
+
+            if (ewalletSelect.value === "dana") qrDana.style.display = "block";
+            else if (ewalletSelect.value === "gopay") qrGopay.style.display = "block";
+        });
+    </script>
+</body>
+</html>

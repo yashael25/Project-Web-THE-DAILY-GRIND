@@ -1,0 +1,286 @@
+/*Reset dasar*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*Background bergerak ala gelombang cokelat dinamis*/
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #3a2f2f;
+
+    background: linear-gradient(270deg, #a87c5f, #c69c6d, #e0b689, #c69c6d, #a87c5f);
+    background-size: 1200% 1200%;
+    animation: waveBackground 25s ease infinite;
+}
+
+@keyframes waveBackground {
+    0% { background-position: 0% 50%; }
+    25% { background-position: 50% 60%; }
+    50% { background-position: 100% 50%; }
+    75% { background-position: 50% 40%; }
+    100% { background-position: 0% 50%; }
+}
+
+/*Header & Navbar*/
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: rgba(107, 79, 79, 0.7); /*transparan biar background bergerak tetap terlihat*/
+    color: white;
+    backdrop-filter: blur(6px);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    
+}
+
+header .logo img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+
+header .logo h1 {
+    margin-left: 10px;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #ffd700;
+}
+
+/*Banner*/
+.banner {
+    position: relative;
+    width: 100%;
+    max-height: 500px;
+    overflow: hidden;
+    margin-bottom: 40px;
+}
+
+.banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+    opacity: 0.85;
+    transition: transform 0.6s ease;
+}
+
+.banner img:hover {
+    transform: scale(1.05);
+}
+
+.banner-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.35);
+    padding: 30px 50px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+}
+
+.banner-text h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    font-family: 'Arial', sans-serif;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+}
+
+.banner-text p {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+.banner-text .btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: linear-gradient(45deg, #ff9900, #ffcc33);
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.banner-text .btn:hover {
+    background: linear-gradient(45deg, #ffcc33, #ff9900);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+/*Form*/
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 450px;
+    margin: 40px auto;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+input, select, textarea, button {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #a67c52;
+    box-shadow: 0 0 8px rgba(166, 124, 82, 0.6);
+}
+
+button {
+    background-color: rgba(107, 79, 79, 0.85);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: rgba(78, 57, 57, 0.85);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+/*Footer*/
+footer {
+    text-align: center;
+    padding: 25px;
+    background-color: rgba(107, 79, 79, 0.8);
+    color: white;
+    margin-top: 40px;
+    backdrop-filter: blur(6px);
+    border-top: 2px solid rgba(255,255,255,0.2);
+    font-weight: 500;
+}
+
+/*MENU SECTION*/
+.menu-list {
+    display: flex;                /* aktifin flexbox */
+    flex-wrap: wrap;              /* biar bisa turun ke bawah kalo layar kecil */
+    justify-content: center;      /* sejajarkan di tengah */
+    align-items: flex-start;      /* biar semua mulai dari posisi atas */
+    gap: 30px;                    /* jarak antar kotak */
+    padding: 40px 20px;
+}
+
+
+.menu-list h2 {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    color: #4a2e2e;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+/*Container item menu*/
+.menu-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+}
+
+/*Setiap item*/
+.menu-item {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+    padding: 20px;
+    width: 260px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.menu-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+/*Gambar menu*/
+.menu-item img {
+    width: 100%;
+    height: 200px;        /* atur tinggi gambar biar semua sama */
+    object-fit: cover;    /* jaga proporsi biar gak ketarik aneh */
+    border-radius: 10px;
+    display: block;
+}
+
+.menu-item img:hover {
+    transform: scale(1.05);
+}
+
+/* Nama & harga */
+.menu-item h3 {
+    font-size: 1.2rem;
+    color: #3a2f2f;
+    margin-bottom: 8px;
+}
+
+.menu-item p {
+    font-size: 1rem;
+    color: #6b4f4f;
+    font-weight: 500;
+}
+
+/*Menu Options (grid)*/
+.menu-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.menu-options label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.menu-options label:hover {
+    background-color: rgba(166, 124, 82, 0.2);
+}
+
+.menu-options .menu-qty {
+    width: 60px;
+    margin-left: 10px;
+    padding: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order - The Daily Grind</title>
+    <link rel="stylesheet" href="css/style.css">
+     <link rel="stylesheet" href="css/order.css">
+    
+</head>
+<body>
+    <!-- Header sama seperti index.html -->
+    <header>
+        <div class="logo">
+            <img src="images/logo.png" alt="Logo Coffee Shop">
+            <h1>The Daily Grind</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="order.html">Order</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Bagian Order -->
+    <div class="menu-container" id="menuContainer"></div>
+
+<div class="total">
+    Total Pesanan: <span id="total">Rp0</span>
+</div>
+
+<button id="submit-btn" type="button">Pesan Sekarang</button>
+
+
+    <!-- Footer sama seperti index.html -->
+    <footer>
+        <p>&copy; 2025 The Daily Grind. All rights reserved.</p>
+    </footer>
+
+    <script>
+console.log("ORDER PAGE READY");
+
+const menuContainer = document.getElementById("menuContainer");
+const totalEl = document.getElementById("total");
+const submitBtn = document.getElementById("submit-btn");
+
+let menuData = [];
+
+// AMBIL MENU DARI DATABASE
+fetch("backend/menu/get.php")
+.then(res => res.json())
+.then(data => {
+    menuData = data;
+    renderMenu();
+});
+
+// RENDER MENU
+function renderMenu(){
+    let currentCategory = "";
+    menuContainer.innerHTML = "";
+
+    menuData.forEach(menu => {
+        if(menu.category !== currentCategory){
+            currentCategory = menu.category;
+            menuContainer.innerHTML += `<h2>${currentCategory}</h2>`;
+        }
+
+        menuContainer.innerHTML += `
+            <div class="menu-item">
+                <label>${menu.name} (Rp${parseInt(menu.price).toLocaleString('id-ID')})</label>
+                <input 
+                    type="number"
+                    min="0"
+                    value="0"
+                    data-id="${menu.id}"
+                    data-price="${menu.price}"
+                    onchange="updateTotal()"
+                >
+            </div>
+        `;
+    });
+}
+
+// HITUNG TOTAL
+function updateTotal(){
+    let total = 0;
+    document.querySelectorAll(".menu-item input").forEach(input => {
+        total += input.value * input.dataset.price;
+    });
+    totalEl.textContent = "Rp" + total.toLocaleString("id-ID");
+}
+
+// SUBMIT ORDER
+submitBtn.addEventListener("click", () => {
+    let items = [];
+    let total = 0;
+
+    document.querySelectorAll(".menu-item input").forEach(input => {
+        const qty = parseInt(input.value);
+        if(qty > 0){
+            items.push({
+                menu_id: input.dataset.id,
+                qty: qty,
+                price: input.dataset.price
+            });
+            total += qty * input.dataset.price;
+        }
+    });
+
+    if(items.length === 0){
+        alert("Pilih minimal 1 menu dulu!");
+        return;
+    }
+
+    const data = new URLSearchParams();
+    data.append("total", total);
+    const paymentMethod = localStorage.getItem("payment_method") || "cash";
+    data.append("payment_method", paymentMethod);
+
+    console.log("PAYMENT METHOD DIKIRIM:", paymentMethod);
+
+    data.append("items", JSON.stringify(items));
+    
+    localStorage.setItem("totalBayar", total);
+
+    fetch("backend/order/create.php", {
+        method: "POST",
+        body: data
+    })
+    .then(res => res.text())
+    .then(res => {
+        if(res === "success"){
+            location.href = "payment.html";
+        } else {
+            alert("Order gagal");
+        }
+    });
+});
+</script>
+</body>
+</html>

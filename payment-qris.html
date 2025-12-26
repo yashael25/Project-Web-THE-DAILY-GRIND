@@ -1,0 +1,43 @@
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - The Daily Grind</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/qris.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="images/logo.png" alt="Logo Coffee Shop">
+            <h1>The Daily Grind</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="order.html">Order</a></li>
+            </ul>
+        </nav>
+    </header>
+
+<main style="text-align:center; margin-top:50px;">
+    <h2>Pembayaran via QRIS</h2>
+    <p>Total yang harus dibayar: <span id="totalBayar">Rp0</span></p>
+    <img src="images/qr.jpg" alt="QRIS" style="width:250px; margin-top:20px;">
+    <p>Scan QR di atas untuk melakukan pembayaran.</p>
+</main>
+
+<footer>
+    <p>&copy; 2025 The Daily Grind. All rights reserved.</p>
+</footer>
+
+<script>
+const total = localStorage.getItem("totalBayar") || 0;
+document.getElementById("totalBayar").textContent = "Rp" + parseInt(total).toLocaleString("id-ID");
+</script>
+</body>
+</html>

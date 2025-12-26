@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Admin Login</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="login">
+
+<div class="login-box">
+    <h1>The Daily Grind</h1>
+    <p class="subtitle">Admin Panel</p>
+
+    <form id="loginForm">
+        <div class="input-group">
+            <input type="text" id="username" placeholder="Username" required>
+        </div>
+
+        <div class="input-group">
+            <input type="password" id="password" placeholder="Password" required>
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p class="footer-text">© 2025 The Daily Grind</p>
+</div>
+
+<script>
+loginForm.addEventListener("submit", e => {
+    e.preventDefault();
+
+    const data = new URLSearchParams();
+    data.append("username", username.value);
+    data.append("password", password.value);
+
+    fetch("../backend/auth/login.php", {
+        method: "POST",
+        body: data
+    })
+    .then(res => res.text())
+    .then(res => {
+        if(res === "success"){
+            location.href = "dashboard.php";
+        }else{
+            alert("Username atau password salah");
+        }
+    });
+});
+</script>
+
+</body>
+</html>

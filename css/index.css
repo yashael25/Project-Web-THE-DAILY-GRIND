@@ -1,0 +1,190 @@
+ body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #4e342e, #795548, #a1887f);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* HEADER */
+        header {
+            background-color: #3e2723;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        header .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        header .logo img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 600;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        nav ul li a:hover {
+            color: #ffd180;
+        }
+
+        /* HERO / BANNER */
+        .banner {
+            position: relative;
+            text-align: center;
+            color: #fff;
+        }
+        .banner img {
+            width: 100%;
+            height: 80vh;
+            object-fit: cover;
+            filter: brightness(0.6);
+        }
+        .banner-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .banner-text h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+        }
+        .banner-text .btn {
+            background-color: #ffb300;
+            color: #3e2723;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .banner-text .btn:hover {
+            background-color: #ffd54f;
+        }
+
+        /* PROMO */
+        .promo {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: #5d4037;
+        }
+        .promo h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .promo p {
+            font-size: 18px;
+        }
+
+        /* MENU HIGHLIGHT */
+        .menu-section {
+            padding: 60px 40px;
+            background-color: #6d4c41;
+            text-align: center;
+        }
+        .menu-section h2 {
+            font-size: 30px;
+            margin-bottom: 30px;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .menu-item {
+            background-color: #4e342e;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .menu-item h4 {
+            margin: 15px 0 5px;
+            font-size: 20px;
+        }
+        .menu-item p {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        /* TESTIMONI */
+        .testimoni {
+            padding: 60px 40px;
+            background-color: #795548;
+            text-align: center;
+        }
+        .testimoni h2 {
+            font-size: 30px;
+            margin-bottom: 40px;
+        }
+        .testimoni-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+        .testimoni-card {
+            background-color: #4e342e;
+            border-radius: 20px;
+            padding: 25px;
+            width: 300px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .testimoni-card p {
+            font-style: italic;
+        }
+        .testimoni-card h4 {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #ffb300;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #3e2723;
+            text-align: center;
+            padding: 25px;
+            color: #fff;
+            font-size: 14px;
+        }
+        .footer-links {
+            margin-bottom: 10px;
+        }
+        .footer-links a {
+            color: #ffd180;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
